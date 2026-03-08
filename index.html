@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Einkaufsplan</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f0f4f8;
+      color: #1a202c;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #2d7d46;
+      color: white;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    header h1 { font-size: 1.4rem; }
+
+    #progress-text { font-size: 0.85rem; opacity: 0.85; }
+
+    main { max-width: 600px; margin: 0 auto; padding: 20px 16px; }
+
+    /* Add form */
+    #add-form {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #add-form input, #add-form select {
+      border: 1.5px solid #cbd5e0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    #add-form input:focus, #add-form select:focus {
+      border-color: #2d7d46;
+    }
+
+    #input-name { flex: 1 1 160px; }
+    #input-qty  { width: 80px; }
+    #input-unit { width: 100px; }
+    #input-cat  { width: 140px; }
+
+    #add-form button {
+      background: #2d7d46;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    #add-form button:hover { background: #256039; }
+
+    /* Category group */
+    .category-group { margin-bottom: 20px; }
+
+    .category-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #718096;
+      padding: 0 4px 6px;
+    }
+
+    .item-list { display: flex; flex-direction: column; gap: 6px; }
+
+    /* Item card */
+    .item {
+      background: white;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+      transition: opacity 0.2s;
+    }
+
+    .item.done { opacity: 0.45; }
+
+    .item.done .item-name { text-decoration: line-through; }
+
+    .item input[type="checkbox"] {
+      width: 20px; height: 20px;
+      accent-color: #2d7d46;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .item-name { flex: 1; font-size: 1rem; }
+
+    .item-qty {
+      font-size: 0.85rem;
+      color: #718096;
+      white-space: nowrap;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: #cbd5e0;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: color 0.15s;
+      line-height: 1;
+    }
+
+    .delete-btn:hover { color: #e53e3e; }
+
+    /* Clear button */
+    #clear-done {
+      display: block;
+      margin: 0 auto 16px;
+      background: none;
+      border: 1.5px solid #e53e3e;
+      color: #e53e3e;
+      border-radius: 8px;
+      padding: 8px 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    #clear-done:hover { background: #e53e3e; color: white; }
+
+    #empty {
+      text-align: center;
+      color: #a0aec0;
+      padding: 40px 0;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Einkaufsplan</h1>
+  <span id="progress-text"></span>
+</header>
+
+<main>
+  <form id="add-form">
+    <input id="input-name" type="text" placeholder="Artikel (z.B. Milch)" required autocomplete="off" />
+    <input id="input-qty"  type="text" placeholder="Menge" />
+    <input id="input-unit" type="text" placeholder="Einheit" />
+    <select id="input-cat">
+      <option value="Sonstiges">Sonstiges</option>
+      <option value="Obst & Gemüse">Obst & Gemüse</option>
+      <option value="Milchprodukte">Milchprodukte</option>
+      <option value="Fleisch & Fisch">Fleisch & Fisch</option>
+      <option value="Backwaren">Backwaren</option>
+      <option value="Tiefkühl">Tiefkühl</option>
+      <option value="Getränke">Getränke</option>
+      <option value="Haushalt">Haushalt</option>
+    </select>
+    <button type="submit">+ Hinzufügen</button>
+  </form>
+
+  <button id="clear-done" style="display:none">Erledigte löschen</button>
+
+  <div id="list-container"></div>
+  <p id="empty">Noch nichts auf der Liste.</p>
+</main>
+
+<script src="einkauf.js"></script>
+</body>
+</html>
